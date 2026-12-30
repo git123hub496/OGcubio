@@ -1576,18 +1576,12 @@ export default function App() {
       return;
     }
 
-    if (path === '/' && (!hash || hash === '#' || hash === '#/') && !urlParams.toString()) {
+    // The repository root is always Cubio's homepage. GitHub Pages may
+    // append query parameters during its SPA fallback, so do not let those
+    // parameters briefly render the in-app 404 screen.
+    if (path === '/') {
       setEditAccessDenied(null);
-      const pinned = getPinnedHomescreen();
-      if (pinned === 'explore-worlds') {
-        setExploreSection('worlds');
-        setCurrentView('explore');
-      } else if (pinned === 'explore') {
-        setExploreSection('maps');
-        setCurrentView('explore');
-      } else {
-        setCurrentView(pinned);
-      }
+      setCurrentView('title');
       return;
     }
 
