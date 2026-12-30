@@ -1,0 +1,4 @@
+Cubio Revamped (OG)
+Project: OGcubio
+Version: 1.0.0
+Channel: main
