@@ -155,13 +155,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
         {/* App Title */}
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white drop-shadow-2xl">
-          Get started with{' '}
           <span className={`bg-clip-text text-transparent ${
             halloweenActive
               ? 'bg-gradient-to-r from-orange-400 via-amber-300 to-purple-400'
               : 'bg-gradient-to-r from-cyan-400 via-indigo-300 to-pink-400'
           }`}>
-            Createagame
+            Cubio Revamped
           </span>
         </h1>
 
