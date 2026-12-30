@@ -2404,42 +2404,7 @@ export default function App() {
             setExploreSection('maps');
             navigateTo('explore', '/explore');
           }}
-          onExploreWorlds={() => {
-            setExploreSection('worlds');
-            navigateTo('explore', '/explore/worlds');
-          }}
-          onCreateWorld={() => {
-            setWorldEditorInitial(null);
-            navigateTo('world-editor', '#/world/create');
-          }}
           onPlayRandom={() => handlePlayRandomMap()}
-          onOpenAddon={(studio) => navigateTo(studio ? 'addon-studio' : 'addon', studio ? '/Addon/studio' : '/Addon')}
-          onOpenPlugins={(studio) => navigateTo(studio ? 'plugin-studio' : 'plugins', studio ? '/Plugins/studio' : '/Plugins')}
-          onOpenLeaderboards={() => navigateTo('leaderboards', '/leaderboards')}
-          onOpenCubio={() => {
-            setCubioInitialTab('all');
-            navigateTo('cubio', '/cubio');
-          }}
-          onOpenPets={() => navigateTo('pets', '/pets')}
-          onPlayMap={handlePlayMap}
-          onPlayWorld={handleOpenWorld}
-          onOpenWifiParty={(scope) => {
-            if (parentalStatus.isPartiesBlocked) {
-              showParentalNotice('Parties and Multiplayer Rooms are disabled by CubioParental Service.');
-              return;
-            }
-            if (scope) setPartyScope(scope);
-            navigateTo('wifi-party');
-          }}
-          onOpenSplitScreen={() => {
-            if (parentalStatus.isPartiesBlocked) {
-              showParentalNotice('Multiplayer Split-Screen is disabled by CubioParental Service.');
-              return;
-            }
-            navigateTo('split-screen');
-          }}
-          onOpenMashups={() => navigateTo('mashups', '/mashups')}
-          activePartyCode={activeParty?.id || null}
         />
       )}
 
