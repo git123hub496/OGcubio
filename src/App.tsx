@@ -8,6 +8,7 @@ import {
 } from './types';
 import { LevelEditor } from './components/LevelEditor';
 import { GameCanvas } from './components/GameCanvas';
+import { ClassicGameCanvas } from './components/ClassicGameCanvas';
 import { ExploreView } from './components/ExploreView';
 import { VictoryModal } from './components/VictoryModal';
 import { AddonRequirementModal } from './components/AddonRequirementModal';
@@ -319,6 +320,20 @@ import {
 } from './services/versionService';
 
 const AVATAR_STORAGE_KEY = 'cag_player_avatar';
+
+const CUBIOBETA_CLASSIC_ELEMENT_TYPES = new Set([
+  'ground', 'grass', 'platform', 'spike', 'lava', 'spring', 'coin',
+  'checkpoint', 'flag', 'spawn', 'pumpkin', 'jackolantern',
+]);
+
+function isCubioBetaCompatibleMap(map: GameMap): boolean {
+  return (
+    (!map.gameMode || map.gameMode === 'classic') &&
+    !map.customTheme &&
+    !map.themeZones?.length &&
+    map.elements.every((element) => CUBIOBETA_CLASSIC_ELEMENT_TYPES.has(element.type))
+  );
+}
 
 export default function App() {
   // Player avatar state (White square by default)
@@ -2583,6 +2598,17 @@ export default function App() {
             }}
           />
         ) : (
+          {!activeParty && !endlessSession && worldStageIndex === null && !isVerificationMode && isCubioBetaCompatibleMap(activeMap) ? (
+          <ClassicGameCanvas
+            key={`${activeMap.id}-cubio-beta-${gameRunId}`}
+            map={activeMap}
+            avatar={avatar}
+            isVerificationMode={false}
+            onVictory={handleVictory}
+            onPlayAnother={handlePlayAnotherInGame}
+            onExit={handleExitGame}
+          />
+        ) : (
           <GameCanvas
             key={`${activeMap.id}-${gameRunId}-${activeParty?.roundId || 0}`}
             map={activeMap}
@@ -2646,6 +2672,7 @@ export default function App() {
             onPlayAnother={worldStageIndex === null && !activeParty && !endlessSession ? handlePlayAnotherInGame : undefined}
             onExit={handleExitGame}
           />
+        )
         ))}
 
       {/* 4. Explore Community Maps & Worlds */}
