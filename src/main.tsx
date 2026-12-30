@@ -14,6 +14,21 @@ import './index.css';
 // Initialize Apple-only Real Liquid Glass (Mac / iPad / iPhone) vs clean fallback glass before first paint.
 syncLiquidGlassRootClass();
 
+// GitHub Pages hosts this repository below /OGcubio/. Keep the public URL
+// under that prefix while the app's existing route table works with root paths.
+const GITHUB_PAGES_BASE = '/OGcubio';
+const prefixPagesPath = (url: string | URL | null | undefined) => {
+  if (typeof url !== 'string' || !url.startsWith('/')) return url;
+  if (url === GITHUB_PAGES_BASE || url.startsWith(GITHUB_PAGES_BASE + '/')) return url;
+  return GITHUB_PAGES_BASE + (url === '/' ? '/' : url);
+};
+const originalPushState = window.history.pushState.bind(window.history);
+const originalReplaceState = window.history.replaceState.bind(window.history);
+window.history.pushState = ((data: unknown, unused: string, url?: string | URL | null) =>
+  originalPushState(data, unused, prefixPagesPath(url))) as History['pushState'];
+window.history.replaceState = ((data: unknown, unused: string, url?: string | URL | null) =>
+  originalReplaceState(data, unused, prefixPagesPath(url))) as History['replaceState'];
+
 // public/404.html stores the path it was asked for, so deep links such as
 // /embed/CAG-ABC123 or /terms survive static hosting (GitHub Pages) with no server rewrites.
 try {
@@ -60,7 +75,7 @@ function isFramedExternally(): boolean {
   }
 }
 
-const path = window.location.pathname;
+const path = window.location.pathname.replace(/^\/OGcubio(?=\/|$)/i, '') || '/';
 const embedCode = getEmbedMapCode(path);
 const isTerms = /^\/terms\/?$/i.test(path);
 const isDownload = /^\/download\/?$/i.test(path);
