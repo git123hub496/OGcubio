@@ -27,7 +27,7 @@ import { TutorialModal } from './components/TutorialModal';
 import { ConsoleSidebar } from './components/ConsoleSidebar';
 import { ConsoleKeyboardOverlay } from './components/ConsoleKeyboardOverlay';
 import { PartyPickerModal } from './components/PartyPickerModal';
-import { CubioHomeScreen } from './components/CubioHomeScreen';
+import { TitleScreen } from './components/TitleScreen';
 import {
   startCubioServersClient,
   updateCubioServerPresence,
@@ -2391,21 +2391,16 @@ export default function App() {
           </div>
         }
       >
-      {/* 1. Cubio Home Screen (/ or /home or /retro) */}
+      {/* Classic Cubio home: legacy title-screen look, current engine underneath. */}
       {(currentView === 'title' || currentView === 'retro') && (
-        <CubioHomeScreen
-          forceRetroOpen={currentView === 'retro'}
-          onEnterRetroRoute={() => navigateTo('retro', '/retro')}
-          onExitRetroRoute={goHomeScreen}
+        <TitleScreen
           avatar={avatar}
           onUpdateAvatar={handleUpdateAvatar}
           onStartEditor={(mapToOpen?: GameMap | null) => {
             setEditorMap(mapToOpen || null);
             navigateTo('editor', mapToOpen?.id ? getMapEditPath(mapToOpen.id) : '/edit');
           }}
-          onOpenWorkshop={() => navigateTo('title', '/')}
-          onOpenSurvive={() => navigateTo('survive', '/survive')}
-          onOpenExplore={() => {
+          onExplore={() => {
             setExploreSection('maps');
             navigateTo('explore', '/explore');
           }}
@@ -2417,31 +2412,17 @@ export default function App() {
             setWorldEditorInitial(null);
             navigateTo('world-editor', '#/world/create');
           }}
-          onPlayRandom={() => {
-            handlePlayRandomMap();
-          }}
-          onOpenLeaderboards={() => {
-            navigateTo('leaderboards', '/leaderboards');
-          }}
-          onOpenPets={(tab) => {
-            setPetsInitialTab(tab || 'storage');
-            navigateTo('pets', '/pets');
-          }}
-          onOpenMarket={() => {
-            navigateTo('market', '/market');
-          }}
-          onOpenCubioProfile={() => {
+          onPlayRandom={() => handlePlayRandomMap()}
+          onOpenAddon={(studio) => navigateTo(studio ? 'addon-studio' : 'addon', studio ? '/Addon/studio' : '/Addon')}
+          onOpenPlugins={(studio) => navigateTo(studio ? 'plugin-studio' : 'plugins', studio ? '/Plugins/studio' : '/Plugins')}
+          onOpenLeaderboards={() => navigateTo('leaderboards', '/leaderboards')}
+          onOpenCubio={() => {
             setCubioInitialTab('all');
             navigateTo('cubio', '/cubio');
           }}
+          onOpenPets={() => navigateTo('pets', '/pets')}
           onPlayMap={handlePlayMap}
           onPlayWorld={handleOpenWorld}
-          onOpenAddon={(studio) => {
-            navigateTo(studio ? 'addon-studio' : 'addon', studio ? '/Addon/studio' : '/Addon');
-          }}
-          onOpenPlugins={(studio) => {
-            navigateTo(studio ? 'plugin-studio' : 'plugins', studio ? '/Plugins/studio' : '/Plugins');
-          }}
           onOpenWifiParty={(scope) => {
             if (parentalStatus.isPartiesBlocked) {
               showParentalNotice('Parties and Multiplayer Rooms are disabled by CubioParental Service.');
@@ -2457,56 +2438,7 @@ export default function App() {
             }
             navigateTo('split-screen');
           }}
-          onOpenSoundEditor={() => {
-            setSoundEditorReturnMap(null);
-            setSoundEditorInitialTrackId(null);
-            navigateTo('sound-editor', '/sound-editor');
-          }}
-          onOpenChat={() => {
-            navigateTo('chat', '/chat');
-          }}
-          onOpenMashups={() => {
-            navigateTo('mashups', '/mashups');
-          }}
-          onOpenCubiomas={() => {
-            navigateTo('cubiomas', '/cubiofest');
-          }}
-          onOpenFeedback={() => {
-            navigateTo('feedback', '/feedback');
-          }}
-          onOpenForums={() => {
-            navigateTo('forums', '/forums');
-          }}
-          onOpenClubs={() => {
-            navigateTo('clubs', '/clubs');
-          }}
-          onOpenSchedule={() => {
-            navigateTo('schedule', '/Schedule');
-          }}
-          onOpenAi={() => {
-            navigateTo('ai', '/ai');
-          }}
-          onOpenAiLab={() => {
-            navigateTo('ai-lab', '/ai/lab');
-          }}
-          onOpenServers={() => {
-            navigateTo('servers', '/servers');
-          }}
-          onOpenZubio={() => {
-            setZubioSplitConfig(null);
-            navigateTo('zubio', '/Zubio');
-          }}
-          onOpenPassport={() => {
-            navigateTo('passport', '/passport');
-          }}
-          onOpenExtensions={() => {
-            navigateTo('extensions', '/extensions');
-          }}
-          onOpenWiki={() => {
-            setWikiSlug(null);
-            navigateTo('wiki', '/wiki');
-          }}
-          onStartProjectStitch={() => handleStartEndless()}
+          onOpenMashups={() => navigateTo('mashups', '/mashups')}
           activePartyCode={activeParty?.id || null}
         />
       )}
