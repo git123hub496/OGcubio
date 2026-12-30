@@ -40,6 +40,8 @@ function versionManifestPlugin() {
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this project from /OGcubio/, not the domain root.
+    base: '/OGcubio/',
     define: {
       __CUBIO_APP_VERSION__: JSON.stringify(CUBIO_APP_VERSION),
       __CUBIO_BUILD_ID__: JSON.stringify(CUBIO_BUILD_ID),
@@ -72,7 +74,7 @@ export default defineConfig(() => {
           ],
         },
         manifest: {
-          id: '/',
+          id: '/OGcubio/',
           name: 'Cubio',
           short_name: 'Cubio',
           description:
@@ -81,21 +83,21 @@ export default defineConfig(() => {
           background_color: '#0f172a',
           display: 'standalone',
           orientation: 'any',
-          start_url: '/',
-          scope: '/',
+          start_url: '/OGcubio/',
+          scope: '/OGcubio/',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: 'pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
             },
             {
-              src: '/pwa-512x512.png',
+              src: 'pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: 'pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
