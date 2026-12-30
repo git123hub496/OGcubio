@@ -1037,7 +1037,7 @@ export default function App() {
 
   // Handle URL navigation: /explore, /explore/worlds, /Addon, /Addon/studio, /play/:id, /world/:id
   const syncRouteFromLocation = useCallback(async () => {
-    const path = window.location.pathname;
+    const path = window.location.pathname.replace(/^\/OGcubio(?=\/|$)/i, '') || '/';
     const hash = window.location.hash;
     const urlParams = new URLSearchParams(window.location.search);
 
